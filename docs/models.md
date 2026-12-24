@@ -49,6 +49,8 @@ The [ESPHome repository](https://github.com/esphome/micro-wake-word-models) hold
       "module": "ovos-ww-plugin-microwakeword",
       "model_name": "hey_mycroft",
       "model_version": 2,
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 5,
       "listen": true
     }
   }
@@ -57,7 +59,7 @@ The [ESPHome repository](https://github.com/esphome/micro-wake-word-models) hold
 
 The default `mycroft.conf` of `ovos-config` has a `hey_mycroft` entry with a `model` key for another engine. OpenVoiceOS merges your entry with the default entry. If you use the name `hey_mycroft`, this plugin receives that `model` value. `model` has priority over `model_name`, so the plugin downloads a file that it cannot load.
 
-Set `probability_cutoff` and `sliding_window_size` for a v2 model. [Detection and tuning](detection.md#values-for-a-v2-model) tells you where to find them.
+The `probability_cutoff` and `sliding_window_size` in this example come from the ESPHome manifest of the model. The plugin default of `probability_cutoff` is much lower than this value. With the default, the model can wake on other speech. [Detection and tuning](detection.md#values-from-the-esphome-manifest) tells you where to find the values for another model.
 
 ## Model cache
 

@@ -64,7 +64,7 @@ Set these keys in the same `hotwords` entry.
 | `sliding_window_size` | `10` | Number of inferences in the average. |
 | `refractory_frames` | `40` | Number of inferences that the plugin ignores after a detection. |
 
-[Detection and tuning](docs/detection.md) tells you how to change the last three values, and where to find the values for a v2 model.
+[Detection and tuning](docs/detection.md) tells you how to change the last three values. It also tells you which values to take from the ESPHome manifest of a model.
 
 ## Example
 

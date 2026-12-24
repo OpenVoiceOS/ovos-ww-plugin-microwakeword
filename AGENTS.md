@@ -12,7 +12,7 @@ An OpenVoiceOS wake-word plugin that runs microWakeWord TFLite streaming models.
 | `test/test_unit.py` | Unit tests with a fake TFLite interpreter and the real audio frontend. |
 | `test/test_e2e.py` | Tests with the `okay_nabu` v1 model and synthesized speech. |
 | `docs/` | User documentation. `docs/check_examples.py` compares it with the source. |
-| `.github/workflows/` | Calls to the reusable workflows of `OpenVoiceOS/gh-automations`. |
+| `.github/workflows/` | Calls to the reusable workflows of `OpenVoiceOS/gh-automations`. `conventional-label.yml` runs the `bcoe/conventional-release-labels` action instead. |
 
 ## Setup
 
@@ -26,8 +26,8 @@ uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 | Command | Workflow that runs it |
 | :--- | :--- |
 | `.venv/bin/pytest test -v` | `build_tests.yml`, on the built package, with `ffmpeg` |
-| `.venv/bin/python -m pytest test --cov=ovos_ww_plugin_microwakeword -v` | `coverage.yml` (install `pytest-cov`) |
-| `ruff check . --exclude _gh_automations` | `lint.yml` |
+| `.venv/bin/python -m pytest test --cov=ovos_ww_plugin_microwakeword -v` | `coverage.yml` |
+| `ruff check . --exclude _gh_automations` | `lint.yml` (install `ruff`; the `test` extra does not include it) |
 | `python3 docs/check_examples.py` | none |
 
 - `test/test_e2e.py` downloads a model when pytest imports it. It needs network access and `ffmpeg`. Its speech comes from `edge-tts`.

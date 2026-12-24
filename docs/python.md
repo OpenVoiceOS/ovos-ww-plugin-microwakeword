@@ -11,12 +11,12 @@ This page is for code that uses the plugin without the OpenVoiceOS listener. The
 
 ## The plugin class
 
-`MicroWakeWordPlugin(key_phrase="okay nabu", config=None)` is the class that OpenVoiceOS loads. `config` takes the keys of a `hotwords` entry. When `config` is empty, the class reads the entry for `key_phrase` from your OpenVoiceOS configuration.
+`MicroWakeWordPlugin(key_phrase="okay nabu", config=None)` is the class that OpenVoiceOS loads. `config` takes the keys of a `hotwords` entry. When `config` is empty, the class reads the `hotwords` entry whose name is `key_phrase` in lower case. It does not change spaces to underscores, so pass `okay_nabu` for an entry with the name `okay_nabu`. When no entry matches, the class uses the default values.
 
 | Method | Effect |
 | :--- | :--- |
 | `update(chunk)` | Processes a chunk of 16 kHz, 16-bit mono PCM bytes. |
-| `found_wake_word()` | Returns `True` one time for each detection. |
+| `found_wake_word()` | Returns `True` one time after a detection, then resets the engine. One `update()` call gives at most one detection, so pass short chunks and call this method after each one. |
 
 ## The engine class
 
@@ -25,7 +25,7 @@ This page is for code that uses the plugin without the OpenVoiceOS listener. The
 | Method | Effect |
 | :--- | :--- |
 | `process_audio(pcm_bytes)` | Returns one probability for each inference that the audio completes. |
-| `is_detected(pcm_bytes)` | Returns `True` when the audio gives a detection. |
+| `is_detected(pcm_bytes)` | Returns `True` at the first detection in the chunk. It drops the later probabilities of that chunk, so pass short chunks. |
 | `reset(refractory=0)` | Clears the frontend, the window and the buffers, and sets the refractory count. |
 
 ## Read the probabilities

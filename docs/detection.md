@@ -52,11 +52,13 @@ When the listener reads the detection, the plugin clears the audio frontend, the
 
 Change one value at a time. [Use from Python](python.md#read-the-probabilities) shows how to read the probabilities of a recording.
 
-## Values for a v2 model
+## Values from the ESPHome manifest
 
-The defaults are the same for every model. The plugin does not read the ESPHome manifest of a model. With values that are too low, a model wakes on other speech.
+The plugin defaults are the same for every model. The plugin does not read the ESPHome manifest of a model. With values that are too low, a model wakes on other speech.
 
 ESPHome gives a manifest for each model. Copy `sliding_window_size` and `probability_cutoff` from the manifest of your v2 model into your `hotwords` entry.
+
+The defaults of these two keys are the manifest values of the `okay_nabu` and `hey_jarvis` v1 models. The manifest of the `alexa` v1 model gives a `probability_cutoff` of `0.66`. Set that value for the `alexa` v1 model.
 
 ---
 
