@@ -84,9 +84,11 @@ engine = functions(engine_tree, "MicroWakeWordEngine")
 for name, methods in (("MicroWakeWordPlugin", plugin), ("MicroWakeWordEngine", engine)):
     text = f"`{name}({', '.join(signature(methods['__init__']))})`"
     check(text in pages["docs/python.md"], f"docs/python.md lacks {text}")
-documented_methods = re.findall(r"^\| `(\w+)\(", pages["docs/python.md"], re.M)
-for method in documented_methods:
-    check(method in plugin or method in engine, f"docs/python.md names a missing method: {method}")
+documented_methods = re.findall(r"^\| `(\w+)\((.*?)\)`", pages["docs/python.md"], re.M)
+for method, arguments in documented_methods:
+    function = plugin.get(method) or engine.get(method)
+    check(function is not None and arguments == ", ".join(signature(function)),
+          f"docs/python.md: method {method}({arguments}) differs from the source")
 print(f"signatures compared: 2, methods compared: {len(documented_methods)}")
 
 # ESPHome models, from the module docstring
